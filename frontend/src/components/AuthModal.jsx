@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 import InputField from "./InputField.jsx";
 import Button from "./Button.jsx";
@@ -14,6 +15,8 @@ export default function AuthModal({
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+
+  const [checkBox, setCheckBox] = useState(false);
 
   const [error, setError] = useState("");
   useEffect(() => {
@@ -40,7 +43,7 @@ export default function AuthModal({
       const response = await fetch(endPoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include", // <-- ОБЯЗАТЕЛЬНО ДОБАВЬ СЮДА
+        credentials: "include",
         body: JSON.stringify(userData),
       });
 
@@ -112,6 +115,25 @@ export default function AuthModal({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+
+            <div className="flex gap-3 justify-left items-center cursor-pointer">
+              <input
+                type="checkbox"
+                id="checkbox"
+                required
+                accent-yellow-400
+                className="w-4 h-4 accent-brand-yellow cursor-pointer"
+              />
+              <label
+                htmlFor="checkbox"
+                className="text-brand-beige cursor-pointer"
+              >
+                Я согласен с{" "}
+                <a className="text-brand-yellow hover:underline" href="/terms">
+                  пользовательским соглашением
+                </a>
+              </label>
+            </div>
 
             {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
 

@@ -127,19 +127,28 @@ export default function Dashboard({ setIsAuth }) {
               )}
             </div>
 
-            <div className="flex-1 text-brand-dark">
-              <p className="text-sm font-bold text-brand-dark/70 uppercase tracking-wider mb-1">
+            <div>
+              <p className="text-sm font-bold text-brand-dark/50 uppercase tracking-wider mb-1">
                 Текущая аренда
               </p>
-              <h2 className="text-2xl font-black mb-2">
+              <h3 className="text-2xl md:text-3xl font-black text-brand-dark mb-4">
                 {activeRental.brand} {activeRental.model}
-              </h2>
-              <p className="font-medium mb-1">
-                Тариф: {activeRental.hourly_rate} сом / час
-              </p>
-              <p className="text-sm text-brand-dark/80">
-                Начало: {new Date(activeRental.start_time).toLocaleString()}
-              </p>
+              </h3>
+
+              <div className="text-sm md:text-base text-brand-dark/80 mb-4 space-y-1">
+                <p>Тариф: {activeRental.hourly_rate} сом / час</p>
+                <p>
+                  Начало:{" "}
+                  {new Date(activeRental.start_time).toLocaleString("ru-RU")}
+                </p>
+
+                {/* НОВАЯ СТРОКА: Выводим адрес стоянки */}
+                {activeRental.parking_address && (
+                  <p className="font-semibold mt-2 text-brand-dark">
+                    📍Адрес стоянки: {activeRental.parking_address}
+                  </p>
+                )}
+              </div>
             </div>
 
             <div className="w-full md:w-auto mt-4 md:mt-0">

@@ -7,9 +7,7 @@ export default function Footer() {
       className="bg-brand-dark pt-10 mt-10 lg:pt-20 pb-8 px-4 md:px-8 border-t border-[#FFFFFF10]"
     >
       <div className="max-w-[1400px] w-full mx-auto flex flex-col">
-        {/* ВЕРХНЯЯ ЧАСТЬ: Три колонки */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
-          {/* Колонка 1: Изучить */}
           <div className="flex flex-col gap-4">
             <h3 className="text-2xl text-brand-yellow font-normal mb-2">
               Изучить
@@ -133,7 +131,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* НИЖНЯЯ ЧАСТЬ: Копирайт */}
         <div className="border-t border-[#FFFFFF10] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-white/50 text-sm">
           <p>Все права защищены 2026</p>
           <p>Сделал Ашырбеков Алибек</p>

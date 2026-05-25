@@ -97,7 +97,7 @@ const MapPopupCard = ({ spot, onClose, openAuthModal }) => {
     <div className="bg-brand-yellow p-6 rounded-[30px] w-[340px] relative shadow-2xl flex flex-col items-center -ml-2 -mt-2">
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 w-8 h-8 bg-brand-dark text-brand-yellow rounded-full flex items-center justify-center font-bold text-lg hover:scale-110 transition-transform z-10"
+        className="absolute top-4 right-4 w-8 h-8 bg-brand-dark text-brand-yellow rounded-full flex items-center justify-center font-bold text-lg hover:scale-110 transition-transform z-10 cursor-pointer"
       >
         ✕
       </button>
@@ -106,13 +106,13 @@ const MapPopupCard = ({ spot, onClose, openAuthModal }) => {
         <>
           <button
             onClick={prevCar}
-            className="absolute left-2 top-1/2 -translate-y-1/2 text-5xl text-brand-dark hover:scale-110 transition-transform"
+            className="absolute left-2 top-1/2 -translate-y-1/2 text-5xl text-brand-dark hover:scale-110 transition-transform cursor-pointer"
           >
             ‹
           </button>
           <button
             onClick={nextCar}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-5xl text-brand-dark hover:scale-110 transition-transform"
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-5xl text-brand-dark hover:scale-110 transition-transform cursor-pointer"
           >
             ›
           </button>

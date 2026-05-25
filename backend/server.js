@@ -173,9 +173,16 @@ app.get("/api/rent/active", checkAuth, async (req, res) => {
     // Ищем аренду со статусом 'active' и сразу подтягиваем данные о машине (марку, модель, фото)
     const rentalRes = await pool.query(
       `
-      SELECT r.*, c.brand, c.model, c.image_url, c.hourly_rate 
+      SELECT 
+        r.*, 
+        c.brand, 
+        c.model, 
+        c.image_url, 
+        c.hourly_rate, 
+        p.address AS parking_address 
       FROM rentals r 
       JOIN cars c ON r.car_id = c.id 
+      LEFT JOIN parking_spots p ON c.parking_spot_id = p.id
       WHERE r.user_id = $1 AND r.status = 'active'
     `,
       [userId],

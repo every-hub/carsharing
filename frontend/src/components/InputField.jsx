@@ -21,6 +21,7 @@ export default function InputField({
         placeholder={placeholder}
         onChange={onChange}
         value={value}
+        required
         className="w-full px-4 py-3.5 rounded-xl transition-all duration-300
           bg-brand-beige text-brand-dark placeholder:text-gray-400
           border border-gray-100
